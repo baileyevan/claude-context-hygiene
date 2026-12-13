@@ -55,9 +55,10 @@ Rules:
 - No long code blocks; point to file paths instead.
 - Don't copy secrets, tokens or personal data into it.
 
-Then tell the user, in two lines:
-1. HANDOFF.md is written (link it).
-2. Start a new session in this folder and say: `Read HANDOFF.md and continue.`
+Then start the continuation session:
+
+- **Desktop app** (the `start_session` tool is available): start it yourself with `initiation` "user_asked", `context` "fresh", `use_worktree` false, title `Continue: <task>`, prompt `Read HANDOFF.md in <project folder> and continue from Next steps item 1.`, and the Goal and Decisions as `background`. If the start is refused, propose it with `initiation` "own_initiative" so the user can start it with one click. Then stop working in this session and say in one line where the work went (link the session).
+- **Terminal** (no such tool): tell the user, in two lines, that HANDOFF.md is written (link it) and to start a new session in this folder and say: `Read HANDOFF.md and continue.`
 
 ## Starting from a handoff
 

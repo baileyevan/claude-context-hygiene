@@ -7,7 +7,7 @@ Three parts, each usable on its own:
 | Part | What it does |
 |---|---|
 | `skills/context-hygiene/SKILL.md` | `/context-hygiene` skill: checks how heavy the session is, and if needed writes a `HANDOFF.md` (goal, done, decisions, next steps, files touched, open questions) so a new session can pick up. |
-| `hooks/context-check.js` | `UserPromptSubmit` hook: at 120k tokens Claude warns once; at 150k it recommends a handoff and offers `/context-hygiene`, repeating every 25k. Never blocks a prompt. |
+| `hooks/context-check.js` | `UserPromptSubmit` hook: at 120k tokens Claude warns once; at 150k it tells Claude to hand off automatically: finish the current step, write `HANDOFF.md`, and (in the desktop app) start a fresh session that continues from it, repeating every 25k. Set `CTX_AUTO_HANDOFF=0` to only recommend a handoff instead. Never blocks a prompt. |
 | `statusline-context.js` | Status line: model and context used, e.g. `Opus 5.5 · ctx 9% (34k/400k)`. Green under 120k tokens, yellow from 120k, red from 150k with "→ handoff". |
 
 Thresholds are absolute tokens, not a % of the window: quality tracks how much is in context, and with a large window auto-compact comes far too late. They're a heuristic; tune them with the env vars below.
@@ -52,8 +52,9 @@ Set these environment variables to change the limits (both the hook and the stat
 | Variable | Default | Meaning |
 |---|---|---|
 | `CTX_WARN` | 120000 | One-time warning |
-| `CTX_HANDOFF` | 150000 | Recommend a handoff |
+| `CTX_HANDOFF` | 150000 | Hand off (or only recommend it, with `CTX_AUTO_HANDOFF=0`) |
 | `CTX_REPEAT` | 25000 | Repeat the recommendation every N tokens past `CTX_HANDOFF` (hook only) |
+| `CTX_AUTO_HANDOFF` | 1 | `0` = only recommend a handoff instead of doing it (hook only) |
 
 ## How it reads the token count
 
